@@ -1,0 +1,87 @@
+{
+  "name": "EvidenceDecision",
+  "type": "object",
+  "description": "An authorised human decision following assessment and review. Requires a reason, an authority and a timestamp.",
+  "properties": {
+    "decision_id": {
+      "type": "string"
+    },
+    "assessment_id": {
+      "type": "string",
+      "description": "Record id of the EvidenceAssessment relied upon"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "corrected",
+        "rejected",
+        "further_evidence_required",
+        "disputed",
+        "superseded"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "red",
+        "yellow",
+        "purple",
+        "gray"
+      ]
+    },
+    "decision_reason": {
+      "type": "string"
+    },
+    "decision_maker": {
+      "type": "string"
+    },
+    "decision_maker_role": {
+      "type": "string"
+    },
+    "decision_timestamp": {
+      "type": "string"
+    },
+    "evidence_source_id": {
+      "type": "string",
+      "description": "Record id of the EvidenceSource"
+    },
+    "evidence_version_reference": {
+      "type": "string"
+    },
+    "requirement_reference": {
+      "type": "string"
+    },
+    "requirement_version": {
+      "type": "string"
+    },
+    "superseded_by_decision_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "decision",
+    "decision_reason",
+    "decision_maker",
+    "decision_maker_role",
+    "decision_timestamp"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

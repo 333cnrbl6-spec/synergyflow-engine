@@ -1,0 +1,103 @@
+{
+  "name": "ProcessingJob",
+  "type": "object",
+  "description": "A simulated processing attempt against an EvidenceSource. Failure is a first-class state and stays visible after recovery.",
+  "properties": {
+    "processing_job_id": {
+      "type": "string"
+    },
+    "evidence_source_id": {
+      "type": "string",
+      "description": "Record id of the EvidenceSource"
+    },
+    "processing_type": {
+      "type": "string",
+      "enum": [
+        "ocr",
+        "image_analysis",
+        "transcription",
+        "malware_scan",
+        "document_extraction",
+        "ai_interpretation"
+      ],
+      "enumColors": [
+        "blue",
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "purple"
+      ]
+    },
+    "processor_name": {
+      "type": "string"
+    },
+    "processor_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "retry_pending",
+        "manual_review_required"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "purple"
+      ]
+    },
+    "attempt_count": {
+      "type": "number"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "completed_at": {
+      "type": "string"
+    },
+    "last_error": {
+      "type": "string"
+    },
+    "next_retry_at": {
+      "type": "string"
+    },
+    "manual_review_required": {
+      "type": "boolean"
+    },
+    "processing_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "processing_job_id",
+    "evidence_source_id",
+    "processing_type",
+    "status"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

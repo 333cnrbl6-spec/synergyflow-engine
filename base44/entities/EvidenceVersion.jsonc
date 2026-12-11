@@ -1,0 +1,92 @@
+{
+  "name": "EvidenceVersion",
+  "type": "object",
+  "description": "History, corrections and supersession. Corrections create a new version; prior states are never erased.",
+  "properties": {
+    "version_id": {
+      "type": "string"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "evidence_source",
+        "processing_job",
+        "assessment",
+        "decision",
+        "requirement"
+      ],
+      "enumColors": [
+        "blue",
+        "gray",
+        "purple",
+        "green",
+        "yellow"
+      ]
+    },
+    "record_id": {
+      "type": "string",
+      "description": "Record id of the versioned record"
+    },
+    "evidence_source_id": {
+      "type": "string"
+    },
+    "version_number": {
+      "type": "number"
+    },
+    "snapshot_or_change_summary": {
+      "type": "string"
+    },
+    "changed_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "previous_values": {
+      "type": "string"
+    },
+    "new_values": {
+      "type": "string"
+    },
+    "changed_by": {
+      "type": "string"
+    },
+    "changed_at": {
+      "type": "string"
+    },
+    "change_reason": {
+      "type": "string"
+    },
+    "is_current": {
+      "type": "boolean"
+    },
+    "supersedes_version_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version_id",
+    "record_type",
+    "record_id",
+    "version_number",
+    "is_current"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

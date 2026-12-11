@@ -1,0 +1,99 @@
+{
+  "name": "EvidenceAssessment",
+  "type": "object",
+  "description": "An assessment of evidence in a particular context. Relevance, strength and sufficiency live here, never on the source.",
+  "properties": {
+    "assessment_id": {
+      "type": "string"
+    },
+    "evidence_source_id": {
+      "type": "string"
+    },
+    "evidence_requirement_id": {
+      "type": "string"
+    },
+    "context_type": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "supports",
+        "contradicts",
+        "insufficient",
+        "irrelevant",
+        "unresolved",
+        "disputed"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray",
+        "blue",
+        "purple"
+      ]
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "confidence_or_uncertainty": {
+      "type": "string"
+    },
+    "assessed_by": {
+      "type": "string"
+    },
+    "assessed_at": {
+      "type": "string"
+    },
+    "machine_generated": {
+      "type": "boolean"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "reviewed",
+        "not_required",
+        "superseded"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray",
+        "purple"
+      ]
+    },
+    "supersedes_assessment_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "assessment_id",
+    "evidence_source_id",
+    "outcome",
+    "machine_generated",
+    "review_status"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

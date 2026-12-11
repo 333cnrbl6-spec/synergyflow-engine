@@ -1,0 +1,61 @@
+{
+  "name": "ContextRecord",
+  "type": "object",
+  "description": "Demonstration-only downstream context record. It is NOT part of the shared evidence spine: it exists to show that completion eligibility can only be granted by an accepted, human-authorised decision.",
+  "properties": {
+    "context_id": {
+      "type": "string"
+    },
+    "context_type": {
+      "type": "string"
+    },
+    "context_title": {
+      "type": "string"
+    },
+    "downstream_state": {
+      "type": "string",
+      "enum": [
+        "awaiting_evidence",
+        "awaiting_review",
+        "completion_authorised",
+        "blocked"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "authorised_by_decision_id": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "context_id",
+    "context_type",
+    "context_title",
+    "downstream_state"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

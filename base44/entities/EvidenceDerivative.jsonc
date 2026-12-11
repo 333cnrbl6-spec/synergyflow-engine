@@ -1,0 +1,106 @@
+{
+  "name": "EvidenceDerivative",
+  "type": "object",
+  "description": "Anything produced from an EvidenceSource by a processing job. Always points back to its source and job; never replaces the source.",
+  "properties": {
+    "derivative_id": {
+      "type": "string"
+    },
+    "evidence_source_id": {
+      "type": "string"
+    },
+    "processing_job_id": {
+      "type": "string"
+    },
+    "derivative_type": {
+      "type": "string",
+      "enum": [
+        "OCR_text",
+        "transcription",
+        "EXIF_metadata",
+        "extracted_fact",
+        "extracted_entity",
+        "classification",
+        "machine_interpretation",
+        "anomaly_finding",
+        "thumbnail",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "yellow",
+        "yellow",
+        "purple",
+        "purple",
+        "red",
+        "gray",
+        "gray"
+      ]
+    },
+    "processor_name": {
+      "type": "string"
+    },
+    "processor_version": {
+      "type": "string"
+    },
+    "processed_at": {
+      "type": "string"
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "derived_content": {
+      "type": "string",
+      "description": "Text or JSON text produced by the processor"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Only set when genuinely known; left unset otherwise"
+    },
+    "uncertainty_or_limitations": {
+      "type": "string"
+    },
+    "source_locator": {
+      "type": "string"
+    },
+    "provenance_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "derivative_id",
+    "evidence_source_id",
+    "processing_job_id",
+    "derivative_type"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

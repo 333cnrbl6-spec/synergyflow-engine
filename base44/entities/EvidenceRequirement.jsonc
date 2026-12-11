@@ -1,0 +1,81 @@
+{
+  "name": "EvidenceRequirement",
+  "type": "object",
+  "description": "What must be evidenced for a rule, assertion, task or operational purpose. The spine provides the mechanism only; verticals supply the rule content.",
+  "properties": {
+    "requirement_id": {
+      "type": "string"
+    },
+    "requirement_name": {
+      "type": "string"
+    },
+    "context_type": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "requirement_description": {
+      "type": "string"
+    },
+    "allowed_evidence_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_verification_required": {
+      "type": "boolean"
+    },
+    "effective_from": {
+      "type": "string"
+    },
+    "effective_until": {
+      "type": "string"
+    },
+    "rule_reference": {
+      "type": "string"
+    },
+    "rule_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "draft",
+        "withdrawn"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "requirement_id",
+    "requirement_name",
+    "context_type",
+    "context_id",
+    "status"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

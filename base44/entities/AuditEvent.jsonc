@@ -1,0 +1,66 @@
+{
+  "name": "AuditEvent",
+  "type": "object",
+  "description": "Visible audit and provenance trail. System processing is kept distinct from human action.",
+  "properties": {
+    "event_at": {
+      "type": "string"
+    },
+    "actor_name": {
+      "type": "string"
+    },
+    "actor_kind": {
+      "type": "string",
+      "enum": [
+        "human",
+        "system"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "actor_role": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "related_record_type": {
+      "type": "string"
+    },
+    "related_record_id": {
+      "type": "string"
+    },
+    "evidence_source_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_at",
+    "actor_kind",
+    "event_type",
+    "summary"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

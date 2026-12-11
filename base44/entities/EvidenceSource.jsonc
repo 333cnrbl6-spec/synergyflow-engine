@@ -1,0 +1,140 @@
+{
+  "name": "EvidenceSource",
+  "type": "object",
+  "description": "The authoritative record of what was supplied, captured or observed. Immutable after submission: processing and interpretation never rewrite this record.",
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "description": "Human-readable identifier, e.g. EV-0001"
+    },
+    "title": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "document",
+        "photograph",
+        "video",
+        "audio",
+        "human_observation",
+        "imported_record",
+        "system_event",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "blue",
+        "purple",
+        "purple",
+        "green",
+        "gray",
+        "gray",
+        "gray"
+      ]
+    },
+    "original_filename": {
+      "type": "string"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "file_size": {
+      "type": "number"
+    },
+    "file_reference": {
+      "type": "string",
+      "description": "Stored-file reference or synthetic store path"
+    },
+    "content_checksum": {
+      "type": "string"
+    },
+    "source_or_custody": {
+      "type": "string"
+    },
+    "captured_or_received_at": {
+      "type": "string"
+    },
+    "submitted_by": {
+      "type": "string"
+    },
+    "operational_context_type": {
+      "type": "string"
+    },
+    "operational_context_id": {
+      "type": "string"
+    },
+    "access_classification": {
+      "type": "string",
+      "enum": [
+        "open",
+        "internal",
+        "restricted",
+        "confidential"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "red"
+      ]
+    },
+    "retention_state": {
+      "type": "string",
+      "enum": [
+        "active",
+        "review_hold",
+        "retention_expired"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ]
+    },
+    "current_status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "processing",
+        "processed",
+        "under_review",
+        "decided"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "blue",
+        "yellow",
+        "green"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "title",
+    "evidence_type",
+    "current_status"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
